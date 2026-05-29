@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Yumedics Laboratories · Doctor Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; font-family: 'Nunito', sans-serif; overflow-x: hidden; }
+
+.bg { position: fixed; inset: 0; z-index: 0; background: #f0fff8; overflow: hidden; }
+.orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.72; will-change: transform; }
+.orb1 { width:600px;height:600px;background:radial-gradient(circle,#b8f0d8,#80e0b0);top:-150px;left:-150px;animation:drift1 12s ease-in-out infinite alternate; }
+.orb2 { width:500px;height:500px;background:radial-gradient(circle,#ffd6eb,#ffb8d8);top:-100px;right:-100px;animation:drift2 10s ease-in-out infinite alternate; }
+.orb3 { width:450px;height:450px;background:radial-gradient(circle,#c8f0ff,#a0d8ff);bottom:50px;left:-80px;animation:drift3 14s ease-in-out infinite alternate; }
+.orb4 { width:520px;height:520px;background:radial-gradient(circle,#c8f5e4,#90e8c0);bottom:-100px;right:-80px;animation:drift4 11s ease-in-out infinite alternate; }
+.orb5 { width:300px;height:300px;background:radial-gradient(circle,#d8ffe8,#b0f0cc);top:40%;left:35%;animation:drift5 9s ease-in-out infinite alternate; }
+.orb6 { width:250px;height:250px;background:radial-gradient(circle,#ffe0f0,#ffb8d8);top:20%;right:20%;animation:drift1 13s ease-in-out infinite alternate; }
+@keyframes drift1{from{transform:translate(0,0)scale(1)}to{transform:translate(40px,30px)scale(1.1)}}
+@keyframes drift2{from{transform:translate(0,0)scale(1)}to{transform:translate(-30px,40px)scale(1.08)}}
+@keyframes drift3{from{transform:translate(0,0)scale(1)}to{transform:translate(50px,-30px)scale(1.12)}}
+@keyframes drift4{from{transform:translate(0,0)scale(1)}to{transform:translate(-40px,-40px)scale(1.09)}}
+@keyframes drift5{from{transform:translate(0,0)scale(1)}to{transform:translate(30px,-50px)scale(1.15)}}
+.bg::after{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");opacity:0.35;pointer-events:none;}
+.light-ray{position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:conic-gradient(from 180deg at 50% 0%,transparent 60deg,rgba(255,255,255,0.18) 90deg,transparent 120deg);animation:rayRotate 20s linear infinite;pointer-events:none;}
+@keyframes rayRotate{to{transform:translateX(-50%) rotate(360deg)}}
+
+.app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 48px;}
+
+.header{text-align:center;margin-bottom:20px;animation:floatIn 0.9s cubic-bezier(.34,1.56,.64,1) both;}
+.logo-badge{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,0.8);backdrop-filter:blur(20px);border:1.5px solid rgba(255,255,255,0.9);border-radius:50px;padding:10px 24px 10px 14px;box-shadow:0 8px 32px rgba(0,180,100,0.15),0 2px 8px rgba(0,180,100,0.08);margin-bottom:14px;}
+.logo-circle{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#a0f0c8,#60d8a0,#ffb8d8);display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 16px rgba(0,180,100,0.25);}
+.brand-name{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:#1a3a2a;}
+.brand-name span{background:linear-gradient(135deg,#00c878,#00a0d0,#f060b0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.tagline{font-size:12px;color:#6699aa;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;}
+
+.counter-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.75);backdrop-filter:blur(16px);border:1.5px solid rgba(255,255,255,0.9);border-radius:50px;padding:7px 18px;font-size:13px;font-weight:800;color:#1a3a2a;box-shadow:0 4px 20px rgba(0,180,100,0.12);margin-bottom:20px;animation:floatIn 0.9s 0.05s ease both;}
+.live-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#40d890,#00a0d0);animation:pulse 1.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:0.6}}
+
+.card{width:100%;max-width:680px;background:rgba(255,255,255,0.75);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border:1.5px solid rgba(255,255,255,0.9);border-radius:36px;box-shadow:0 30px 80px rgba(0,180,100,0.12),0 8px 24px rgba(0,180,100,0.08);overflow:hidden;animation:floatIn 0.9s 0.1s cubic-bezier(.34,1.56,.64,1) both;}
+
+.card-banner{padding:28px 32px 24px;background:linear-gradient(135deg,rgba(180,240,210,0.85),rgba(180,230,255,0.85),rgba(255,210,235,0.85));border-bottom:1px solid rgba(255,255,255,0.6);position:relative;overflow:hidden;}
+.card-banner::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,0.3);}
+.card-banner::after{content:'';position:absolute;bottom:-40px;left:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.2);}
+.wave-emoji{font-size:38px;display:block;margin-bottom:8px;animation:wave 2s ease-in-out infinite;position:relative;z-index:1;}
+@keyframes wave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(15deg)}75%{transform:rotate(-8deg)}}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:#1a3a2a;margin-bottom:4px;position:relative;z-index:1;}
+.card-sub{font-size:14px;color:#336655;font-weight:600;position:relative;z-index:1;}
+
+.pills{display:flex;gap:8px;margin-top:18px;position:relative;z-index:1;flex-wrap:wrap;}
+.pill{padding:6px 16px;border-radius:50px;font-size:12px;font-weight:800;background:rgba(255,255,255,0.5);color:#669988;border:2px solid transparent;transition:all 0.3s;}
+.pill.active{background:rgba(255,255,255,0.95);color:#1a3a2a;border-color:rgba(0,180,100,0.3);box-shadow:0 4px 16px rgba(0,180,100,0.15);}
+.pill.done{background:rgba(160,240,200,0.7);color:#0a5a30;border-color:rgba(100,220,160,0.8);}
+
+.card-body{padding:28px 28px 26px;}
+
+.field-block{margin-bottom:22px;animation:floatIn 0.7s ease both;}
+.field-block:nth-child(1){animation-delay:0.2s;}
+.field-block:nth-child(2){animation-delay:0.3s;}
+.field-block:nth-child(3){animation-delay:0.4s;}
+.field-block:nth-child(4){animation-delay:0.5s;}
+
+.field-label{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase;color:#2a5a44;margin-bottom:10px;}
+.field-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+
+.input-row{display:flex;gap:10px;align-items:center;}
+
+.big-input{flex:1;padding:18px 22px;border:2px solid rgba(180,220,200,0.6);border-radius:18px;font-size:20px;font-family:'Nunito',sans-serif;font-weight:700;background:rgba(255,255,255,0.65);backdrop-filter:blur(10px);color:#1a3a2a;outline:none;transition:all 0.3s;-webkit-appearance:none;box-shadow:0 4px 16px rgba(0,180,100,0.05);}
+.big-input::placeholder{color:#a0c8b8;font-weight:500;font-style:italic;font-size:17px;}
+.big-input:focus{background:rgba(255,255,255,0.95);transform:translateY(-1px);box-shadow:0 8px 28px rgba(0,180,100,0.12);}
+.big-input.name-f:focus{border-color:#60d8a0;}
+.big-input.phone-f:focus{border-color:#60c8f0;}
+.big-input.area-f:focus{border-color:#f080b8;}
+.big-input.inq-f:focus{border-color:#80d8a0;}
+.big-input.done-name{border-color:#60d8a0;background:rgba(200,255,230,0.4);}
+.big-input.done-phone{border-color:#60c8f0;background:rgba(200,240,255,0.4);}
+.big-input.done-area{border-color:#f080b8;background:rgba(255,220,240,0.4);}
+.big-input.done-inq{border-color:#80d8a0;background:rgba(200,255,225,0.4);}
+
+.mic-btn{flex-shrink:0;width:58px;height:58px;border-radius:18px;border:2px solid rgba(180,220,200,0.6);background:rgba(255,255,255,0.75);backdrop-filter:blur(10px);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:all 0.25s;box-shadow:0 4px 16px rgba(0,180,100,0.08);position:relative;overflow:hidden;}
+.mic-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,180,100,0.18);background:rgba(255,255,255,0.95);}
+.mic-btn .mic-icon{font-size:22px;line-height:1;}
+.mic-btn .mic-label{font-size:9px;font-weight:900;letter-spacing:0.5px;color:#60a880;text-transform:uppercase;}
+.mic-btn.listening{background:linear-gradient(135deg,rgba(100,220,160,0.2),rgba(100,200,240,0.2));border-color:rgba(100,220,160,0.6);animation:micPulse 0.8s ease-in-out infinite alternate;}
+.mic-btn.listening .mic-label{color:#20a860;}
+@keyframes micPulse{from{box-shadow:0 0 0 0 rgba(100,220,160,0.4),0 4px 16px rgba(0,180,100,0.08);}to{box-shadow:0 0 0 10px rgba(100,220,160,0),0 8px 24px rgba(0,180,100,0.2);}}
+
+.voice-hint{display:none;margin-top:8px;padding:10px 14px;background:linear-gradient(135deg,rgba(180,240,215,0.5),rgba(180,230,255,0.5));border-radius:12px;font-size:12px;font-weight:700;color:#2a6644;border:1px solid rgba(160,220,190,0.4);}
+.voice-hint.show{display:block;animation:floatIn 0.3s ease both;}
+
+.helper{font-size:12px;color:#90b8a8;margin-top:6px;padding-left:4px;font-weight:600;}
+
+.divider{display:flex;align-items:center;gap:10px;margin:8px 0 24px;}
+.divider-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(160,210,180,0.5),transparent);}
+.divider-gem{font-size:14px;}
+
+.submit-btn{width:100%;padding:19px;border:none;border-radius:22px;font-family:'Nunito',sans-serif;font-size:17px;font-weight:900;cursor:pointer;position:relative;overflow:hidden;background:linear-gradient(135deg,#40d890,#00b8d8,#f060b0);color:white;box-shadow:0 10px 32px rgba(0,180,100,0.35);transition:transform 0.25s,box-shadow 0.25s;text-shadow:0 1px 6px rgba(0,60,30,0.2);letter-spacing:0.3px;}
+.submit-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);animation:shimmer 3s ease infinite;}
+@keyframes shimmer{0%{left:-100%}50%{left:100%}100%{left:100%}}
+.submit-btn:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,180,100,0.45);}
+.submit-btn:active{transform:translateY(0);}
+.submit-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+.spinner{display:none;width:20px;height:20px;border:3px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto;}
+.submit-btn.loading .spinner{display:inline-block;}
+.submit-btn.loading .btn-text{display:none;}
+
+.footer{text-align:center;margin-top:18px;font-size:12px;color:rgba(50,100,70,0.6);font-weight:700;animation:floatIn 0.9s 0.3s ease both;}
+.footer em{color:#30b870;font-style:normal;}
+
+.success-overlay{display:none;position:fixed;inset:0;z-index:300;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(180,240,210,0.35);align-items:center;justify-content:center;text-align:center;padding:30px;}
+.success-overlay.show{display:flex;animation:fadeIn 0.4s ease;}
+.success-card{background:rgba(255,255,255,0.95);backdrop-filter:blur(30px);border:1.5px solid rgba(255,255,255,0.98);border-radius:40px;padding:48px 36px;max-width:400px;width:100%;box-shadow:0 40px 100px rgba(0,180,100,0.2);animation:popIn 0.6s 0.1s cubic-bezier(.34,1.56,.64,1) both;}
+.success-emoji{font-size:68px;display:block;margin-bottom:14px;}
+.success-title{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:#1a3a2a;margin-bottom:6px;}
+.success-name{font-size:18px;font-weight:900;background:linear-gradient(135deg,#00c878,#00a0d0,#f060b0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px;}
+.success-sub{font-size:14px;color:#6699aa;font-weight:600;line-height:1.7;margin-bottom:28px;}
+.next-btn{width:100%;padding:16px;border:none;border-radius:18px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;cursor:pointer;background:linear-gradient(135deg,#40d890,#00b8d8,#f060b0);color:white;box-shadow:0 8px 28px rgba(0,180,100,0.3);transition:transform 0.2s;}
+.next-btn:hover{transform:translateY(-2px);}
+
+.confetti-wrap{position:fixed;inset:0;pointer-events:none;z-index:299;overflow:hidden;}
+.cp{position:absolute;top:-20px;animation:cf linear forwards;}
+@keyframes cf{to{transform:translateY(110vh) rotate(900deg);opacity:0;}}
+
+@keyframes floatIn{from{opacity:0;transform:translateY(24px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:scale(0.4)}to{opacity:1;transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:480px){
+  .card-body{padding:20px 18px;}
+  .card-banner{padding:22px 20px 18px;}
+  .big-input{font-size:18px;padding:16px 16px;}
+  .card-title{font-size:24px;}
+  .mic-btn{width:52px;height:52px;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg">
+  <div class="orb orb1"></div><div class="orb orb2"></div>
+  <div class="orb orb3"></div><div class="orb orb4"></div>
+  <div class="orb orb5"></div><div class="orb orb6"></div>
+  <div class="light-ray"></div>
+</div>
+
+<div class="app">
+
+  <div class="header">
+    <div class="logo-badge">
+      <div class="logo-circle">🏥</div>
+      <div class="brand-name"><span>Yumedics</span> Laboratories</div>
+    </div>
+    <div class="tagline">Medical Conference · Doctor Registration</div>
+  </div>
+
+  <div class="counter-badge">
+    <div class="live-dot"></div>
+    <span id="counterText">Be the first to register!</span>
+  </div>
+
+  <div class="card">
+    <div class="card-banner">
+      <span class="wave-emoji">👋</span>
+      <div class="card-title">Hello, Doctor!</div>
+      <div class="card-sub">Type or speak your details — takes only 30 seconds</div>
+      <div class="pills">
+        <div class="pill active" id="pill1">✍️ Name</div>
+        <div class="pill" id="pill2">📱 Phone</div>
+        <div class="pill" id="pill3">📍 Practice</div>
+        <div class="pill" id="pill4">💬 Inquiry</div>
+      </div>
+    </div>
+
+    <div class="card-body">
+
+      <!-- NAME -->
+      <div class="field-block">
+        <div class="field-label">
+          <div class="field-icon" style="background:linear-gradient(135deg,#c0f0d8,#90e8b8)">✍️</div>
+          Full Name
+        </div>
+        <div class="input-row">
+          <input type="text" class="big-input name-f" id="inp-name"
+            placeholder="Dr. Your Full Name"
+            autocomplete="off" autocorrect="off"
+            oninput="onInput('name')">
+          <button class="mic-btn" id="mic-name" onclick="startVoice('name')">
+            <span class="mic-icon">🎤</span>
+            <span class="mic-label">Voice</span>
+          </button>
+        </div>
+        <div class="voice-hint" id="hint-name">🎤 Listening… say your full name</div>
+        <div class="helper">👆 Type or tap 🎤 to speak your name</div>
+      </div>
+
+      <!-- PHONE -->
+      <div class="field-block">
+        <div class="field-label">
+          <div class="field-icon" style="background:linear-gradient(135deg,#c0e8ff,#90d0f8)">📱</div>
+          Phone Number
+        </div>
+        <div class="input-row">
+          <input type="tel" class="big-input phone-f" id="inp-phone"
+            placeholder="+91 98765 43210"
+            autocomplete="off"
+            oninput="onInput('phone')">
+          <button class="mic-btn" id="mic-phone" onclick="startVoice('phone')">
+            <span class="mic-icon">🎤</span>
+            <span class="mic-label">Voice</span>
+          </button>
+        </div>
+        <div class="voice-hint" id="hint-phone">🎤 Listening… say your phone number</div>
+        <div class="helper">👆 Type or tap 🎤 to speak your number</div>
+      </div>
+
+      <!-- AREA -->
+      <div class="field-block">
+        <div class="field-label">
+          <div class="field-icon" style="background:linear-gradient(135deg,#ffd8ee,#ffb0d8)">📍</div>
+          Practice Area & Specialty
+        </div>
+        <div class="input-row">
+          <input type="text" class="big-input area-f" id="inp-area"
+            placeholder="e.g. Dermatology · Mumbai"
+            autocomplete="off" autocorrect="off"
+            oninput="onInput('area')">
+          <button class="mic-btn" id="mic-area" onclick="startVoice('area')">
+            <span class="mic-icon">🎤</span>
+            <span class="mic-label">Voice</span>
+          </button>
+        </div>
+        <div class="voice-hint" id="hint-area">🎤 Listening… say your specialty and city</div>
+        <div class="helper">👆 Type or tap 🎤 to speak your area</div>
+      </div>
+
+      <!-- INQUIRY -->
+      <div class="field-block">
+        <div class="field-label">
+          <div class="field-icon" style="background:linear-gradient(135deg,#d0f8e8,#a0eec8)">💬</div>
+          Any Inquiries?
+          <span style="font-size:10px;color:#90b8a8;font-weight:600;letter-spacing:1px;text-transform:none;margin-left:4px;">(Optional)</span>
+        </div>
+        <div class="input-row">
+          <textarea class="big-input inq-f" id="inp-inquiry"
+            placeholder="Sample requests, product queries, anything you'd like to ask..."
+            autocomplete="off" autocorrect="off"
+            oninput="onInput('inquiry')"
+            rows="3"
+            style="resize:none;font-size:16px;line-height:1.5;padding:16px 22px;border-radius:18px;font-family:Nunito,sans-serif;font-weight:600;"></textarea>
+          <button class="mic-btn" id="mic-inquiry" onclick="startVoice('inquiry')">
+            <span class="mic-icon">🎤</span>
+            <span class="mic-label">Voice</span>
+          </button>
+        </div>
+        <div class="voice-hint" id="hint-inquiry">🎤 Listening… say your inquiry</div>
+        <div class="helper">👆 Optional — speak or type any inquiry or sample request</div>
+      </div>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem">💚</div>
+        <div class="divider-line"></div>
+      </div>
+
+      <button class="submit-btn" id="submitBtn" onclick="submitForm()">
+        <div class="spinner"></div>
+        <span class="btn-text">🎉 &nbsp; Submit My Registration</span>
+      </button>
+
+    </div>
+  </div>
+
+  <div class="footer">
+    🔒 Secured &amp; saved instantly &nbsp;·&nbsp; <em>Yumedics Laboratories</em> © 2026
+  </div>
+
+</div>
+
+<div class="success-overlay" id="successOverlay">
+  <div class="confetti-wrap" id="confettiWrap"></div>
+  <div class="success-card">
+    <span class="success-emoji">🎊</span>
+    <div class="success-title">You're Registered!</div>
+    <div class="success-name" id="successName"></div>
+    <div class="success-sub">Your details have been saved successfully.<br>Welcome to the Yumedics Conference! 🏥</div>
+    <button class="next-btn" onclick="resetForm()">Next Doctor →</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  PASTE YOUR NEW GOOGLE APPS SCRIPT URL BELOW
+// ══════════════════════════════════════════════
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz_l0gBLzIqBvfpnt3K3jBUDqFSxaxKaaS3s5NXdfhoLlUOb9ZtLgRn5E-n5khh3FMH/exec";
+
+const fields = ['name','phone','area'];
+let count = parseInt(localStorage.getItem('ym_v1') || '0');
+let activeRecognition = null;
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+updateCounter();
+
+function startVoice(id) {
+  if(!SpeechRecognition) { alert('Voice not supported. Please use Chrome or Safari.'); return; }
+  if(activeRecognition) { activeRecognition.stop(); activeRecognition = null; }
+  ['name','phone','area','inquiry'].forEach(f => {
+    document.getElementById('mic-' + f).classList.remove('listening');
+    document.getElementById('hint-' + f).classList.remove('show');
+  });
+  const recognition = new SpeechRecognition();
+  recognition.lang = 'en-IN';
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+  activeRecognition = recognition;
+  document.getElementById('mic-' + id).classList.add('listening');
+  document.getElementById('hint-' + id).classList.add('show');
+  recognition.onresult = (e) => {
+    document.getElementById('inp-' + id).value = e.results[0][0].transcript;
+    onInput(id); stopListening(id);
+  };
+  recognition.onerror = (e) => { stopListening(id); if(e.error !== 'no-speech') alert('Could not hear clearly. Please try again.'); };
+  recognition.onend = () => stopListening(id);
+  recognition.start();
+}
+
+function stopListening(id) {
+  activeRecognition = null;
+  document.getElementById('mic-' + id).classList.remove('listening');
+  document.getElementById('hint-' + id).classList.remove('show');
+}
+
+function onInput(id) {
+  const inp = document.getElementById('inp-' + id);
+  inp.classList.toggle('done-' + id, inp.value.trim().length > 0);
+  refreshPills();
+}
+
+function isDone(id) { return document.getElementById('inp-' + id).value.trim().length > 0; }
+
+function refreshPills() {
+  const labels = ['✍️ Name','📱 Phone','📍 Practice','💬 Inquiry'];
+  const ids = ['name','phone','area','inquiry'];
+  ids.forEach((id, i) => {
+    const pill = document.getElementById('pill' + (i+1));
+    if(!pill) return;
+    if(isDone(id)) {
+      pill.className = 'pill done';
+      pill.textContent = '✅ ' + labels[i].split(' ')[1];
+    } else {
+      const prevOk = i === 0 || isDone(ids[i-1]);
+      pill.className = 'pill' + (prevOk ? ' active' : '');
+      pill.textContent = labels[i];
+    }
+  });
+}
+
+async function submitForm() {
+  const missing = fields.filter(id => !isDone(id));
+  if(missing.length) {
+    const n = {name:'Full Name', phone:'Phone Number', area:'Practice Area'};
+    alert('Please fill in: ' + missing.map(id => n[id]).join(', '));
+    return;
+  }
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.classList.add('loading');
+  const payload = {
+    timestamp: new Date().toLocaleString('en-IN', {timeZone:'Asia/Kolkata'}),
+    name:  document.getElementById('inp-name').value.trim(),
+    phone: document.getElementById('inp-phone').value.trim(),
+    area:  document.getElementById('inp-area').value.trim(),
+    inquiry: document.getElementById('inp-inquiry').value.trim() || 'No inquiry',
+    source: 'Yumedics Conference Tablet'
+  };
+  try {
+    if(WEBHOOK_URL && !WEBHOOK_URL.includes('YOUR_GOOGLE')) {
+      await fetch(WEBHOOK_URL, {method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    } else {
+      await new Promise(r => setTimeout(r, 900));
+    }
+    document.getElementById('successName').textContent = payload.name;
+    count++; localStorage.setItem('ym_v1', count);
+    updateCounter(); launchConfetti();
+    document.getElementById('successOverlay').classList.add('show');
+  } catch(e) {
+    alert('Could not save. Check internet connection.\n' + e.message);
+    btn.disabled = false; btn.classList.remove('loading');
+  }
+}
+
+function updateCounter() {
+  document.getElementById('counterText').textContent =
+    count === 0 ? 'Be the first to register!' :
+    count === 1 ? '1 doctor registered today' :
+    count + ' doctors registered today';
+}
+
+function launchConfetti() {
+  const wrap = document.getElementById('confettiWrap');
+  wrap.innerHTML = '';
+  const colors = ['#80e8b0','#60c8f0','#ffa0d0','#a0f0c8','#ffe090','#80d8a0','#c0f0e0'];
+  for(let i = 0; i < 80; i++) {
+    const p = document.createElement('div');
+    p.className = 'cp';
+    const s = 6 + Math.random()*10;
+    p.style.cssText = `left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};width:${s}px;height:${s}px;border-radius:${Math.random()>.5?'50%':'4px'};animation-duration:${1.4+Math.random()*1.6}s;animation-delay:${Math.random()*0.5}s;`;
+    wrap.appendChild(p);
+  }
+}
+
+function resetForm() {
+  document.getElementById('successOverlay').classList.remove('show');
+  ['name','phone','area','inquiry'].forEach(id => {
+    const inp = document.getElementById('inp-' + id);
+    inp.value = ''; inp.classList.remove('done-' + id);
+  });
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('submitBtn').classList.remove('loading');
+  refreshPills();
+}
+</script>
+</body>
+</html>
